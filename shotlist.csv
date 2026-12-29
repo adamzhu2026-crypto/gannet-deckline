@@ -1,0 +1,5 @@
+shot,name,frame_in,frame_out,frames,camera,lens_in_mm,lens_out_mm
+SH01,Over the rail,1,180,180,CAM_SH01,36.0,40.0
+SH02,Watch your heel,181,360,180,CAM_SH02,39.0,45.0
+SH03,Brace,361,540,180,CAM_SH03,41.0,38.0
+SH04,One more pull,541,720,180,CAM_SH04,39.0,34.0

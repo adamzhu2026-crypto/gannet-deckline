@@ -1,0 +1,49 @@
+Blender 4.5.18 LTS | EEVEE | Windows x64 / 2026-12-28
+blender -b --factory-startup --disable-autoexec 01_project/GANNET.blend --python-exit-code 13 -t 5 --python 01_project/verify.py -- images
+PASS 01 timeline and units
+SETTINGS PNG 16 RGB 1280 720 100 BLENDER_EEVEE_NEXT 8 Standard //..\04_render\SH01\####
+PASS 02 RGB16 and EEVEE settings
+PASS 03 self contained and keyed
+PASS 04 bound cameras vs shotlist
+PASS 05 three 15-bone rigs with bound geometry
+META 1785 49 370 2160 [] (0.004998910240828991, 'SKUA', 153, 'L') (1.203836440567098, 'SKUA', 'TERN', 542) (0.9292315335701739, 'TERN', 'OTTER', 138) (0.49066841706240494, 'SKUA', 'TERN', 324)
+READ [(1, 'CAM_SH01', [-1.899, 0.7185, -1.3765, -1.4779, 0.106, 0.039, -0.5229]), (140, 'CAM_SH01', [-1.2795, 0.6945, -0.8554, -0.8377, 0.1271, 0.039, -0.4319]), (180, 'CAM_SH01', [-0.9431, 0.7093, -0.4503, -0.5068, 0.106, 0.039, -0.4869]), (286, 'CAM_SH02', [-0.5591, 0.6751, -0.1721, -0.2707, 0.106, 0.039, -0.3826]), (311, 'CAM_SH02', [-0.3251, 0.6806, 0.1643, 0.2264, 0.106, 0.0792, -0.4823]), (329, 'CAM_SH02', [-0.0778, 0.7223, 0.4714, 0.425, 0.1251, 0.132, -0.3003]), (345, 'CAM_SH02', [-0.0258, 0.6398, 0.8288, 0.3976, 0.2841, 0.1183, -0.0113]), (369, 'CAM_SH03', [0.0161, 0.144, 1.0852, 0.3724, 0.4046, 0.0709, 0.2038]), (391, 'CAM_SH03', [-0.0052, 0.142, 1.0859, 0.4149, 0.1207, 0.04, 0.189]), (438, 'CAM_SH03', [-0.0774, 0.1669, 1.0765, 0.3682, 0.2096, 0.039, 0.189]), (495, 'CAM_SH03', [0.0621, 0.4044, 0.8422, 0.4673, 0.106, 0.039, -0.4867]), (552, 'CAM_SH04', [0.069, 0.7095, 0.5701, 0.4704, 0.106, 0.039, -0.5015]), (653, 'CAM_SH04', [0.4576, 0.6946, 0.9692, 0.8975, 0.106, 0.039, -0.508]), (720, 'CAM_SH04', [0.993, 0.5724, 1.5219, 1.4228, 0.1226, 0.039, -0.5274])]
+EXTREMES [(6.488992192666641, 353, 'RIG_TERN upper_arm.R'), (6.458387822543107, 359, 'RIG_TERN calf.L'), (6.4187377206375364, 360, 'RIG_TERN calf.L'), (6.388532489693625, 350, 'RIG_TERN upper_arm.R'), (6.360893275443522, 336, 'RIG_TERN upper_arm.R'), (6.33449288675413, 335, 'RIG_TERN upper_arm.R')] [(0.0931316547835114, 355, 'RIG_TERN grip.R'), (0.09147614607970418, 354, 'RIG_TERN grip.R'), (0.09033635260420277, 356, 'RIG_TERN grip.R'), (0.08566130543993468, 355, 'RIG_TERN grip.L')]
+DECK (0.8082249402999877, 720, 'TERN', 'L') (0.34034837970258824, 406) -9.056427858275876 9.882546922351736 0.3158758878707886 0.44098198413848877
+CATCH (1.4079823268673081e-06, 645, 'SKUA', 'L') 3840 HEEL (5.743503570521113e-07, 1.341104507446289e-07, 348) 34 BONES (9.66582443528985e-07, 'SKUA', 'L', 611, 'calf')
+PASS 06 crew hands on headline before and after spill
+PASS 07 taut orange warp on right heel f327-360
+PASS 08 trip, fall, get up and finish hauling
+PASS 09 projected head centres and four camera tracks
+PASS 10 boots on deck, spacing, continuity and limb lengths
+PASS 11 animated diamond net
+PASS 12 vessel roll and heave, waves, camera continuity
+PASS 13 720 numbered RGB16 PNG frames
+VERIFIED GANNET
+-- test-short [expected exit code 13]
+RuntimeError: 01 timeline and units
+-- test-format [expected exit code 13]
+RuntimeError: 02 RGB16 and EEVEE settings
+-- test-cut [expected exit code 13]
+RuntimeError: 04 bound cameras vs shotlist
+-- test-grip [expected exit code 13]
+RuntimeError: 06 crew hands on headline before and after spill
+-- test-warp [expected exit code 13]
+RuntimeError: 07 taut orange warp on right heel f327-360
+-- test-net [expected exit code 13]
+RuntimeError: 11 animated diamond net
+-- test-roll [expected exit code 13]
+RuntimeError: 12 vessel roll and heave, waves, camera continuity
+
+FFmpeg 7.1
+python 05_edit/encode.py ffmpeg
+DECODE GANNET.mp4 1280 720 30.0 s 20209891
+DECODE SH01_proxy.mp4 640 180 7.5 s 832725
+SHEET SH01 ['0001.png', '0090.png', '0180.png']
+DECODE SH02_proxy.mp4 640 180 7.5 s 558364
+SHEET SH02 ['0181.png', '0270.png', '0360.png']
+DECODE SH03_proxy.mp4 640 180 7.5 s 658567
+SHEET SH03 ['0361.png', '0450.png', '0540.png']
+DECODE SH04_proxy.mp4 640 180 7.5 s 776264
+SHEET SH04 ['0541.png', '0630.png', '0720.png']
+FINISHED
